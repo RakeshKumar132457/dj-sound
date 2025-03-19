@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Base Circle -->
+  <circle cx="100" cy="100" r="90" fill="#0284c7" />
+  <circle cx="100" cy="100" r="80" fill="#0ea5e9" />
+  
+  <!-- Sound Waves -->
+  <path d="M100,25 A75,75 0 0,1 175,100" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" />
+  <path d="M100,40 A60,60 0 0,1 160,100" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" />
+  <path d="M100,55 A45,45 0 0,1 145,100" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" />
+  
+  <!-- DJ Console -->
+  <rect x="60" y="115" width="80" height="50" rx="5" fill="#f97316" />
+  <rect x="65" y="125" width="30" height="30" rx="15" fill="#ffffff" />
+  <rect x="105" y="125" width="30" height="30" rx="15" fill="#ffffff" />
+  <rect x="70" y="130" width="20" height="20" rx="10" fill="#0ea5e9" />
+  <rect x="110" y="130" width="20" height="20" rx="10" fill="#0ea5e9" />
+  
+  <!-- Decorative Elements -->
+  <rect x="70" y="110" width="5" height="10" fill="#ffffff" />
+  <rect x="85" y="110" width="5" height="10" fill="#ffffff" />
+  <rect x="110" y="110" width="5" height="10" fill="#ffffff" />
+  <rect x="125" y="110" width="5" height="10" fill="#ffffff" />
+</svg>

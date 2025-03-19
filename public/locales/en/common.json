@@ -1,0 +1,75 @@
+{
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "gallery": "Gallery",
+    "equipment": "Equipment",
+    "testimonials": "Testimonials",
+    "contact": "Contact"
+  },
+  "hero": {
+    "title": "DJ Ashok - Premium Sound & DJ Services",
+    "subtitle": "Bringing Life to Your Events in Jodhpur",
+    "cta": "Book Now",
+    "learnMore": "Learn More"
+  },
+  "services": {
+    "title": "Our Services",
+    "subtitle": "Professional Sound & DJ Services for All Occasions",
+    "jagran": {
+      "title": "Jagran Services",
+      "description": "Complete sound system setup for religious jagran events with professional management and high-quality equipment."
+    },
+    "satsang": {
+      "title": "Satsang Systems",
+      "description": "Premium sound arrangements for spiritual gatherings with clear vocals and ambient music support."
+    },
+    "wedding": {
+      "title": "Wedding DJ",
+      "description": "Full entertainment package for weddings including DJ, sound, and lighting to make your special day memorable."
+    },
+    "mobile": {
+      "title": "Mobile DJ & Baraat",
+      "description": "Mobile sound system mounted on vehicles for baraat processions with energetic music to set the mood."
+    }
+  },
+  "about": {
+    "title": "About DJ Ashok",
+    "description": "With over 10 years of experience, DJ Ashok has been providing top-quality sound and DJ services across Jodhpur and surrounding areas. Specializing in traditional and modern events, we understand the cultural significance of each occasion and deliver services that exceed expectations.",
+    "experience": "Years Experience",
+    "events": "Events Completed",
+    "clients": "Happy Clients"
+  },
+  "gallery": {
+    "title": "Event Gallery",
+    "subtitle": "Memories from Our Past Events"
+  },
+  "equipment": {
+    "title": "Our Equipment",
+    "subtitle": "Professional Grade Sound & Lighting Systems",
+    "description": "We use only the highest quality equipment to ensure perfect sound and ambiance for your events."
+  },
+  "testimonials": {
+    "title": "Client Testimonials",
+    "subtitle": "What Our Customers Say"
+  },
+  "contact": {
+    "title": "Book Your Event",
+    "subtitle": "Get in Touch With Us",
+    "name": "Your Name",
+    "phone": "Phone Number",
+    "email": "Email Address",
+    "eventType": "Event Type",
+    "eventDate": "Event Date",
+    "message": "Additional Details",
+    "submit": "Send Inquiry",
+    "address": "Jodhpur, Rajasthan",
+    "callUs": "Call Us"
+  },
+  "footer": {
+    "rights": "All Rights Reserved",
+    "services": "Services",
+    "contact": "Contact Info",
+    "social": "Follow Us"
+  }
+}
