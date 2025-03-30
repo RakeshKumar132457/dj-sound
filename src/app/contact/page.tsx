@@ -1,24 +1,24 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useLanguage } from '@/context/LanguageContext';
-import PageHeader from '@/components/common/PageHeader';
-import { FiPhone, FiMail, FiMapPin, FiCheck } from 'react-icons/fi';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
+import { useEffect, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import PageHeader from "@/components/common/PageHeader";
+import { FiPhone, FiMail, FiMapPin, FiCheck } from "react-icons/fi";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 export default function ContactPage() {
   const { t } = useLanguage();
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    email: '',
-    eventType: '',
-    eventDate: '',
-    message: '',
+    name: "",
+    phone: "",
+    email: "",
+    eventType: "",
+    eventDate: "",
+    message: "",
   });
-  
+
   // Initialize AOS animation library
   useEffect(() => {
     AOS.init({
@@ -27,9 +27,11 @@ export default function ContactPage() {
     });
   }, []);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
@@ -38,21 +40,21 @@ export default function ContactPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     // Here you would normally send the data to your backend or email service
-    console.log('Form submitted:', formData);
-    
+    console.log("Form submitted:", formData);
+
     // Simulate successful submission
     setTimeout(() => {
       setFormSubmitted(true);
       // Reset form
       setFormData({
-        name: '',
-        phone: '',
-        email: '',
-        eventType: '',
-        eventDate: '',
-        message: '',
+        name: "",
+        phone: "",
+        email: "",
+        eventType: "",
+        eventDate: "",
+        message: "",
       });
-      
+
       // Reset success message after 5 seconds
       setTimeout(() => {
         setFormSubmitted(false);
@@ -64,11 +66,11 @@ export default function ContactPage() {
     <div className="pt-16">
       {/* Page Header */}
       <PageHeader
-        title={t('contact.title')}
-        subtitle={t('contact.subtitle')}
+        title={t("contact.title")}
+        subtitle={t("contact.subtitle")}
         bgImage="https://placehold.co/1920x600"
       />
-      
+
       {/* Contact Form & Info */}
       <section className="py-20">
         <div className="container mx-auto px-4">
@@ -77,19 +79,22 @@ export default function ContactPage() {
             <div data-aos="fade-right">
               <div className="bg-white rounded-xl shadow-md p-8">
                 <h2 className="text-2xl font-bold mb-6">Get a Free Quote</h2>
-                
+
                 {formSubmitted ? (
                   <div className="bg-green-50 text-green-700 p-4 rounded-lg flex items-center mb-6">
                     <FiCheck className="w-6 h-6 mr-2" />
-                    <span>Thank you! Your message has been sent successfully. We will contact you shortly.</span>
+                    <span>
+                      Thank you! Your message has been sent successfully. We will contact you
+                      shortly.
+                    </span>
                   </div>
                 ) : null}
-                
+
                 <form onSubmit={handleSubmit}>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <div>
                       <label htmlFor="name" className="block text-gray-700 mb-2">
-                        {t('contact.name')}*
+                        {t("contact.name")}*
                       </label>
                       <input
                         type="text"
@@ -103,7 +108,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <label htmlFor="phone" className="block text-gray-700 mb-2">
-                        {t('contact.phone')}*
+                        {t("contact.phone")}*
                       </label>
                       <input
                         type="tel"
@@ -116,10 +121,10 @@ export default function ContactPage() {
                       />
                     </div>
                   </div>
-                  
+
                   <div className="mb-6">
                     <label htmlFor="email" className="block text-gray-700 mb-2">
-                      {t('contact.email')}
+                      {t("contact.email")}
                     </label>
                     <input
                       type="email"
@@ -130,11 +135,11 @@ export default function ContactPage() {
                       className="input-field"
                     />
                   </div>
-                  
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <div>
                       <label htmlFor="eventType" className="block text-gray-700 mb-2">
-                        {t('contact.eventType')}*
+                        {t("contact.eventType")}*
                       </label>
                       <select
                         id="eventType"
@@ -154,7 +159,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <label htmlFor="eventDate" className="block text-gray-700 mb-2">
-                        {t('contact.eventDate')}*
+                        {t("contact.eventDate")}*
                       </label>
                       <input
                         type="date"
@@ -167,10 +172,10 @@ export default function ContactPage() {
                       />
                     </div>
                   </div>
-                  
+
                   <div className="mb-6">
                     <label htmlFor="message" className="block text-gray-700 mb-2">
-                      {t('contact.message')}
+                      {t("contact.message")}
                     </label>
                     <textarea
                       id="message"
@@ -181,52 +186,52 @@ export default function ContactPage() {
                       className="input-field"
                     />
                   </div>
-                  
+
                   <button type="submit" className="btn-primary w-full">
-                    {t('contact.submit')}
+                    {t("contact.submit")}
                   </button>
                 </form>
               </div>
             </div>
-            
+
             {/* Contact Info */}
             <div data-aos="fade-left">
               <div className="bg-primary-50 rounded-xl p-8 h-full">
-                <h2 className="text-2xl font-bold mb-6">Contact Information</h2>
-                
+                <h2 className="text-2xl font-bold mb-6 text-gray-500">Contact Information</h2>
+
                 <div className="space-y-8">
                   <div className="flex items-start">
                     <div className="bg-primary-100 p-3 rounded-full text-primary-600 mr-4">
                       <FiMapPin className="w-6 h-6" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-lg mb-1">Our Location</h3>
-                      <p className="text-gray-700">
-                        123 Main Street, Jodhpur, Rajasthan, 342001
-                      </p>
+                      <h3 className="font-semibold text-lg mb-1 text-gray-600">Our Location</h3>
+                      <p className="text-gray-700">123 Main Street, Jodhpur, Rajasthan, 342001</p>
                     </div>
                   </div>
-                  
+
                   <div className="flex items-start">
                     <div className="bg-primary-100 p-3 rounded-full text-primary-600 mr-4">
                       <FiPhone className="w-6 h-6" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-lg mb-1">{t('contact.callUs')}</h3>
-                      <p className="text-gray-700">
-                        <a href="tel:+919876543210" className="hover:text-primary-600">
+                      <h3 className="font-semibold text-lg mb-1 text-gray-600">
+                        {t("contact.callUs")}
+                      </h3>
+                      <p className="text-gray-700 ">
+                        <a href="tel:+919876543210" className="hover:text-primary-600 ">
                           +91 98765 43210
                         </a>
                       </p>
                     </div>
                   </div>
-                  
+
                   <div className="flex items-start">
                     <div className="bg-primary-100 p-3 rounded-full text-primary-600 mr-4">
                       <FiMail className="w-6 h-6" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-lg mb-1">Email Us</h3>
+                      <h3 className="font-semibold text-lg mb-1 text-gray-600">Email Us</h3>
                       <p className="text-gray-700">
                         <a href="mailto:info@djashok.com" className="hover:text-primary-600">
                           info@djashok.com
@@ -235,9 +240,9 @@ export default function ContactPage() {
                     </div>
                   </div>
                 </div>
-                
+
                 <div className="mt-12">
-                  <h3 className="font-semibold text-lg mb-4">Business Hours</h3>
+                  <h3 className="font-semibold text-lg mb-4 text-gray-600">Business Hours</h3>
                   <ul className="space-y-2 text-gray-700">
                     <li className="flex justify-between">
                       <span>Monday - Friday:</span>
@@ -253,9 +258,9 @@ export default function ContactPage() {
                     </li>
                   </ul>
                 </div>
-                
+
                 <div className="mt-12">
-                  <h3 className="font-semibold text-lg mb-4">Service Areas</h3>
+                  <h3 className="font-semibold text-lg mb-4 text-gray-600">Service Areas</h3>
                   <p className="text-gray-700 mb-4">
                     We provide our services in Jodhpur and surrounding areas within 100km radius.
                   </p>
@@ -273,7 +278,7 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-      
+
       {/* Map */}
       <section className="pb-20">
         <div className="container mx-auto px-4">

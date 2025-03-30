@@ -1,6 +1,6 @@
 const i18nConfig = {
-  defaultLocale: 'en',
-  locales: ['en', 'hi'],
+  defaultLocale: "en",
+  locales: ["en", "hi"],
   localeDetection: true,
 };
 
@@ -9,7 +9,8 @@ const nextConfig = {
   reactStrictMode: true,
   i18n: i18nConfig,
   images: {
-    domains: ['placeholder.com', 'via.placeholder.com', 'placehold.co'],
+    domains: ["placeholder.com", "via.placeholder.com", "placehold.co"],
+    dangerouslyAllowSVG: true,
   },
 };
 

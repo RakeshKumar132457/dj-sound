@@ -33,7 +33,7 @@ const AboutSection = () => {
           <div className="relative" data-aos="fade-right">
             <div className="relative h-[500px] rounded-lg overflow-hidden shadow-xl">
               <Image
-                src="/api/placeholder/800/1000"
+                src="https://placehold.co/800x1000"
                 alt="DJ Ashok performing at an event"
                 fill
                 className="object-cover"
@@ -46,7 +46,7 @@ const AboutSection = () => {
           {/* Content */}
           <div data-aos="fade-left">
             <h2 className="section-title">{t('about.title')}</h2>
-            <p className="text-gray-700 mb-8 text-lg">
+            <p className="text-gray-300 mb-8 text-lg">
               {t('about.description')}
             </p>
 

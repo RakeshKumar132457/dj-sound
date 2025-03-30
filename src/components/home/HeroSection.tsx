@@ -3,6 +3,7 @@
 import { useLanguage } from '@/context/LanguageContext';
 import Link from 'next/link';
 import { FiMusic, FiVolume2, FiChevronDown } from 'react-icons/fi';
+import heroImage from '../../../public/images/hero.jpeg'
 
 const HeroSection = () => {
   const { t } = useLanguage();
@@ -22,7 +23,7 @@ const HeroSection = () => {
         <div 
           className="w-full h-full bg-cover bg-center" 
           style={{ 
-            backgroundImage: "url('https://placehold.co/1920x1080')" 
+            backgroundImage: `url(${heroImage.src})` 
           }}
         />
       </div>
