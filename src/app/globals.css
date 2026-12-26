@@ -2,130 +2,502 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 10, 10, 16;
-  --background-start-rgb: 245, 245, 247;
-  --background-end-rgb: 235, 235, 237;
+/* Use 0.001px so Next.js cssnano preserves the <length> unit (avoids unitless 0
+   rejection in Safari/older Chrome); .occasion-tablist explicitly defaults to 0px. */
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0.001px;
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0.001px;
 }
 
-@layer components {
-  .container-custom {
-    @apply container mx-auto px-4 sm:px-6 lg:px-8;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    scroll-padding-bottom: 5.5rem;
+    container-type: scroll-state;
+    background-color: #fbf7f0;
+    color: #181421;
   }
 
-  .heading-1 {
-    @apply text-4xl md:text-5xl lg:text-6xl font-bold font-display text-secondary;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
-  .heading-2 {
-    @apply text-3xl md:text-4xl font-bold font-display text-secondary;
+  body {
+    background-color: #fbf7f0;
+    color: #181421;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
 
-  .heading-3 {
-    @apply text-2xl md:text-3xl font-semibold font-display text-secondary;
+  :target {
+    scroll-margin-top: 5rem;
   }
 
-  .heading-4 {
-    @apply text-xl md:text-2xl font-semibold font-display text-secondary;
-  }
-
-  .btn-primary {
-    @apply bg-primary hover:bg-primary-dark text-white font-medium py-3 px-6 rounded-lg transition-all duration-300 inline-flex items-center gap-2;
-  }
-
-  .btn-secondary {
-    @apply bg-secondary hover:bg-secondary-dark text-white font-medium py-3 px-6 rounded-lg transition-all duration-300 inline-flex items-center gap-2;
-  }
-
-  .btn-outline {
-    @apply border-2 border-primary text-primary hover:bg-primary hover:text-white font-medium py-3 px-6 rounded-lg transition-all duration-300 inline-flex items-center gap-2;
-  }
-
-  .card {
-    @apply bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300;
+  :focus-visible {
+    outline: 2px solid #df571b;
+    outline-offset: 3px;
   }
 }
 
-/* Custom animations */
-.reveal {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+/* ==========================================================================
+   1. Compact Auto-Hiding Sticky Top Bar (content-first-noise-reduction)
+   Hides while scrolling down, reappears on scroll up, stays shown on focus.
+   ========================================================================== */
+.smart-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reveal-visible {
-  opacity: 1;
-  transform: translateY(0);
+@media (prefers-reduced-motion: reduce) {
+  .smart-topbar {
+    transition: none;
+  }
 }
 
-/* Animated Background for Hero */
-.animated-bg {
-  background-size: 400% 400%;
-  animation: gradient 15s ease infinite;
-  background-image: linear-gradient(-45deg, #FF6B00 0%, #3B1F75 35%, #FFD100 60%, #FF6B00 100%);
+@container scroll-state((scrolled: bottom) and (scrollable: top)) {
+  .smart-topbar {
+    transform: translateY(-100%);
+  }
 }
 
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
+/* JS fallback class for browsers without scroll-state queries */
+.smart-topbar.is-hidden:not(:focus-within) {
+  transform: translateY(-100%);
+}
+
+/* Never hide the bar while keyboard focus is inside it */
+.smart-topbar:focus-within {
+  transform: none;
+}
+
+/* Subtle Rajasthani Festive Marigold/Saffron Geometric Divider */
+.marwar-band {
+  height: 4px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #df571b 0px,
+    #df571b 24px,
+    #f6cb6c 24px,
+    #f6cb6c 34px,
+    #b91c4a 34px,
+    #b91c4a 48px,
+    #f6cb6c 48px,
+    #f6cb6c 58px
+  );
+}
+
+/* Subtle warm sandstone dot pattern for hero background */
+.marwar-canvas {
+  background-color: #fbf7f0;
+  background-image: radial-gradient(
+    rgba(223, 87, 27, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+
+/* ==========================================================================
+   2. Single-Row Accessible Tablist (modern-web-guidance: tabs Strategy 1)
+   - Never wraps onto multiple lines
+   - Scroll-driven edge fades via @property + IntersectionObserver fallback
+   - WCAG 1.4.1 bottom border underline via ::after (survives forced colors)
+   ========================================================================== */
+.occasion-tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: inline proximity;
+  scroll-padding-inline: 2.5rem;
+  scrollbar-width: none;
+  border-bottom: 1px solid #e6d8c3;
+
+  --fade-start: 0px;
+  --fade-end: 0px;
+  --fade-size: 2.5rem;
+  --fade-dir: right;
+  --fade-start-pos: 0;
+  --fade-end-pos: 100%;
+  mask:
+    linear-gradient(black, black) no-clip subtract,
+    linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 / var(--fade-start) 100% no-repeat no-clip,
+    linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat no-clip;
+}
+
+.occasion-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes tab-reveal-fade-start {
+    to {
+      --fade-start: var(--fade-size);
+    }
+  }
+
+  @keyframes tab-hide-fade-end {
+    from {
+      --fade-end: var(--fade-size);
+    }
+  }
+
+  .occasion-tablist {
+    animation: tab-reveal-fade-start linear both, tab-hide-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  .occasion-tablist {
+    transition:
+      --fade-start 0.2s ease,
+      --fade-end 0.2s ease;
+  }
+
+  .occasion-tablist.more-start {
+    --fade-start: var(--fade-size);
+  }
+
+  .occasion-tablist.more-end {
+    --fade-end: var(--fade-size);
+  }
+}
+
+.occasion-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  white-space: nowrap;
+  padding: 0.9rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #544d63;
+  transition: color 0.18s ease;
+}
+
+.occasion-tab:hover {
+  color: #181421;
+}
+
+/* Keep focus outline inside the scrollport so overflow-x: auto never clips it */
+.occasion-tab:focus-visible {
+  outline-offset: -3px;
+}
+
+.occasion-tab[aria-selected="true"] {
+  color: #df571b;
+}
+
+/* Mandatory non-color-only indicator: border on ::after survives Forced Colors Mode */
+.occasion-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid #df571b;
+}
+
+/* Place all panels in one grid cell so hidden="until-found" adds zero phantom gap */
+.occasion-panels {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.occasion-panel {
+  grid-area: 1 / 1;
+}
+
+/* ==========================================================================
+   3. Scroll-Driven Reveal Effects (Compositor-Only transform + opacity)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes reveal-up {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    [data-reveal] {
+      animation: reveal-up auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+  }
+
+  @supports not ((animation-timeline: view()) and (animation-range: entry)) {
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-reveal][data-revealed="true"] {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ==========================================================================
+   4. Live Stage Preview Lighting Overlays (Sharpy Beams & Cold Pyro)
+   ========================================================================== */
+@keyframes beam-sweep-left {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+    opacity: 0.5;
   }
   50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
+    transform: rotate(9deg);
+    opacity: 0.85;
   }
 }
 
-/* Sound wave animation */
-.sound-wave {
-  position: relative;
+@keyframes beam-sweep-right {
+  0%,
+  100% {
+    transform: rotate(16deg);
+    opacity: 0.5;
+  }
+  50% {
+    transform: rotate(-9deg);
+    opacity: 0.85;
+  }
+}
+
+@keyframes pyro-rise {
+  0%,
+  100% {
+    transform: translateY(4px) scaleY(0.92);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(-6px) scaleY(1.08);
+    opacity: 1;
+  }
+}
+
+.stage-beam-left,
+.stage-beam-right {
+  position: absolute;
+  top: -12%;
+  width: 34%;
+  height: 120%;
+  pointer-events: none;
+  transform-origin: top center;
+  mix-blend-mode: screen;
+  filter: blur(10px);
+}
+
+.stage-beam-left {
+  left: 10%;
+  background: linear-gradient(
+    to bottom,
+    rgba(246, 203, 108, 0.72) 0%,
+    rgba(223, 87, 27, 0.25) 55%,
+    transparent 100%
+  );
+  clip-path: polygon(45% 0%, 55% 0%, 100% 100%, 0% 100%);
+}
+
+.stage-beam-right {
+  right: 10%;
+  background: linear-gradient(
+    to bottom,
+    rgba(246, 203, 108, 0.72) 0%,
+    rgba(185, 28, 74, 0.28) 55%,
+    transparent 100%
+  );
+  clip-path: polygon(45% 0%, 55% 0%, 100% 100%, 0% 100%);
+}
+
+.stage-pyro-glow {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 44%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(
+      ellipse 18% 75% at 18% 100%,
+      rgba(255, 224, 130, 0.85),
+      rgba(223, 87, 27, 0.35) 50%,
+      transparent 80%
+    ),
+    radial-gradient(
+      ellipse 18% 75% at 82% 100%,
+      rgba(255, 224, 130, 0.85),
+      rgba(223, 87, 27, 0.35) 50%,
+      transparent 80%
+    ),
+    linear-gradient(to top, rgba(251, 247, 240, 0.22), transparent 70%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage-beam-left {
+    animation: beam-sweep-left 4.5s ease-in-out infinite;
+  }
+
+  .stage-beam-right {
+    animation: beam-sweep-right 4.5s ease-in-out infinite;
+  }
+
+  .stage-pyro-glow {
+    animation: pyro-rise 1.6s ease-in-out infinite;
+  }
+}
+
+/* ==========================================================================
+   5. Native <dialog> Modals (Overscroll Containment & Open-Scoped Display)
+   Scoped inside @layer components so Tailwind max-w-* utilities win cleanly.
+   ========================================================================== */
+@layer components {
+  .mahadev-dialog {
+    border: 1px solid rgba(24, 20, 33, 0.14);
+    border-radius: 1.25rem;
+    background-color: #fbf7f0;
+    color: #181421;
+    padding: 0;
+    max-width: 46rem;
+    width: calc(100% - 2rem);
+    max-height: 90dvh;
+    overflow-y: auto;
+    box-shadow: 0 32px 84px -20px rgba(13, 10, 20, 0.55);
+  }
+
+  .mahadev-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mahadev-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  .mahadev-dialog::backdrop {
+    background: rgba(13, 10, 20, 0.72);
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}
+
+/* ==========================================================================
+   6. Accessible Native <details> Accordion (Rotating ::before + Smooth Slide)
+   ========================================================================== */
+.faq-accordion details summary {
+  list-style: none;
   display: flex;
   align-items: center;
-  gap: 3px;
-  height: 30px;
+  gap: 0.75rem;
+  cursor: pointer;
 }
 
-.sound-wave span {
-  display: block;
-  width: 3px;
-  height: 100%;
-  background-color: currentColor;
-  border-radius: 3px;
-  animation: sound-wave-animation 1.2s linear infinite;
+.faq-accordion details summary::-webkit-details-marker {
+  display: none;
 }
 
-.sound-wave span:nth-child(2) {
-  animation-delay: 0.2s;
+.faq-accordion details summary::before {
+  content: "";
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  flex-shrink: 0;
+  background-color: #df571b;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  rotate: -90deg;
 }
 
-.sound-wave span:nth-child(3) {
-  animation-delay: 0.4s;
+.faq-accordion details[open] > summary::before {
+  rotate: 0deg;
 }
 
-.sound-wave span:nth-child(4) {
-  animation-delay: 0.6s;
+.faq-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
 }
 
-.sound-wave span:nth-child(5) {
-  animation-delay: 0.8s;
+.faq-accordion details:not([open])::details-content {
+  block-size: 0;
 }
 
-@keyframes sound-wave-animation {
-  0%, 100% {
-    height: 30%;
+@media (prefers-reduced-motion: no-preference) {
+  .faq-accordion details summary::before {
+    transition: rotate 0.22s ease;
   }
-  50% {
-    height: 100%;
+
+  .faq-accordion details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
   }
+}
+
+/* ==========================================================================
+   7. Post-Interaction Form Validation (:user-invalid + fallback via :is())
+   ========================================================================== */
+.form-field-input {
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-field-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #b91c1c;
+  background-color: #fef2f2;
+}
+
+.form-field-input:is(:user-valid, .user-valid-fallback) {
+  border-color: #15803d;
+}
+
+.field-error-msg {
+  display: none;
+  color: #b91c1c;
+  font-size: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.form-field-input:is(:user-invalid, .user-invalid-fallback) + .field-error-msg {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }

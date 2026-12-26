@@ -1,56 +1,63 @@
-/** @type {import('tailwindcss').Config} */
-module.exports = {
-  content: [
-    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
       colors: {
-        primary: {
-          DEFAULT: '#FF6B00',
-          dark: '#E05F00',
-          light: '#FF8A3D',
+        velvet: {
+          950: "#0D0A14",
+          900: "#151022",
+          800: "#211936",
+          700: "#31264D",
         },
-        secondary: {
-          DEFAULT: '#3B1F75',
-          dark: '#2E1859',
-          light: '#4F2B9E',
+        ivory: {
+          50: "#FBF7F0",
+          100: "#F4ECE0",
+          200: "#E6D8C3",
+          300: "#CEBC9F",
         },
-        accent: {
-          DEFAULT: '#FFD100',
-          dark: '#E5BC00',
-          light: '#FFDA33',
+        saffron: {
+          DEFAULT: "#DF571B",
+          bright: "#F47835",
+          soft: "#FDF1E8",
         },
-        dark: {
-          DEFAULT: '#0A0A10',
-          light: '#1E1E24',
+        marigold: {
+          DEFAULT: "#DF9E26",
+          light: "#F6CB6C",
+          soft: "#FEF7E4",
         },
-        light: {
-          DEFAULT: '#F5F5F7',
-          dark: '#EAEAEC',
+        crimson: {
+          DEFAULT: "#B91C4A",
+          soft: "#FDECF1",
+        },
+        ink: {
+          DEFAULT: "#181421",
+          muted: "#544D63",
         },
       },
       fontFamily: {
-        sans: ['var(--font-poppins)', 'sans-serif'],
-        display: ['var(--font-montserrat)', 'sans-serif'],
+        display: [
+          "var(--font-fraunces)",
+          "var(--font-devanagari)",
+          "Georgia",
+          "serif",
+        ],
+        sans: [
+          "var(--font-jakarta)",
+          "var(--font-devanagari)",
+          "system-ui",
+          "sans-serif",
+        ],
       },
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'hero-pattern': "url('/images/hero-bg.jpg')",
-      },
-      animation: {
-        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'float': 'float 3s ease-in-out infinite',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
+      boxShadow: {
+        card: "0 14px 36px -18px rgba(13, 10, 20, 0.18)",
+        elevated: "0 24px 64px -22px rgba(13, 10, 20, 0.34)",
+        glow: "0 0 42px -12px rgba(223, 87, 27, 0.45)",
       },
     },
   },
   plugins: [],
-}
+};
+
+export default config;

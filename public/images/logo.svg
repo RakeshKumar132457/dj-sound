@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="mdj-grad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6CB6C"/>
+      <stop offset="52%" stop-color="#DF571B"/>
+      <stop offset="100%" stop-color="#B91C4A"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="#151022" stroke="url(#mdj-grad)" stroke-width="2.5"/>
+  <!-- Stylized Trishul + Acoustic Soundwave Emblem -->
+  <path d="M32 14V48" stroke="url(#mdj-grad)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M21 21C21 28 25.5 31.5 32 31.5C38.5 31.5 43 28 43 21" stroke="url(#mdj-grad)" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M28.5 17.5L32 13L35.5 17.5" stroke="#F6CB6C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Soundwave bars flanking the stem -->
+  <path d="M16 34V42M48 34V42" stroke="#F6CB6C" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+  <path d="M22 37V45M42 37V45" stroke="#DF571B" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="32" cy="48.5" r="2.6" fill="#F6CB6C"/>
+</svg>

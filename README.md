@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mahadev DJ Sound — Shadi, Baraat, Bhajan Sandhya & Satsang Sound
 
-## Getting Started
+**Live Site:** [https://rakeshkumar132457.github.io/dj-sound/](https://rakeshkumar132457.github.io/dj-sound/)
 
-First, run the development server:
+A fast, bilingual (**English + हिन्दी**), editorial Next.js website built for **Mahadev DJ Sound** serving **Bhadrajun, Jasol, Balotra, Pachpadra, Siwana, Samdari, Kalyanpur, and Jodhpur (Rajasthan)**.
+
+## Highlights
+
+- **Warm Ivory Split Hero & 4-Occasion Stage Switcher**: Instant photo & real gear switcher covering *Shadi & Sangeet*, *Baraat Pickup*, *Bhajan & Jagran*, and *Satsang & Katha*, paired with an inline Hindi toggle and direct WhatsApp & Call CTAs.
+- **Single-Row Accessible Occasion Tabs**: Non-wrapping horizontal `role="tablist"` with edge-fade scroll hints, keyboard navigation, horizontal package ledger rows under *All Programs*, in-place vehicle-checklist blueprints per occasion, and a native `<dialog>` gear modal.
+- **Honest Vehicle Packing List & Budget Estimator**: Zero gimmicky equalizer charts — families pick their occasion, choose a plain-language venue size tier (or fine-tune with `−`/`+` guest buttons), and tap lighting, mic, and silent generator extras to see the exact equipment packing slip and approximate INR budget range.
+- **Shadi vs. Devotional Sound Craft & Event-Day Timeline**: Side-by-side explanation of wedding dance sound vs. zero-whistle Bhajan Sandhya / Katha audio, plus a 4-step event-day commitment timeline.
+- **5-Photo Bento Showcase & Native Lightbox**: Responsive asymmetric mosaic opening a keyboard-navigable native `<dialog>` lightbox.
+- **Dual-Path Booking Hub (`EN | हिन्दी`)**: Zero-typing Tap-to-Call + 3 ready WhatsApp message presets for less tech-savvy families above an accessible bilingual form with post-interaction validation (`:user-invalid` + ARIA live-region sync).
+
+## Update Business Contact Details
+
+Edit `DJ_CONFIG` once in [`src/data/mahadev.ts`](src/data/mahadev.ts) (`whatsappNumber`, `phoneDisplay`, `address`, `serviceAreas`) to update every button, call link, and footer reference site-wide.
+
+## Local Development & Scripts
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
+npm run typecheck    # Strict TypeScript check
+npm run lint         # ESLint check
+npm test             # Unit tests (rig estimator, packing list, bilingual WhatsApp & asset path)
+npm run build        # Production Next.js build
+npm run build:pages  # Static export for GitHub Pages (./out)
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
